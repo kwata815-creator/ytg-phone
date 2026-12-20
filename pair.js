@@ -43,8 +43,9 @@ async function init() {
       const iv=crypto.getRandomValues(new Uint8Array(12));
       const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(sub)));
       const body=encode(new Uint8Array([...iv,...new Uint8Array(encrypted)]));
-      const resp=await fetch('https://ntfy.sh/ytgp-'+id,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body});
-      if(!resp.ok)throw Error();
+      info.textContent='Macに登録しています。YTGを開いたままお待ちください。';
+      const resp=await fetch('https://ppng.io/ytgp-'+id,{method:'POST',signal:AbortSignal.timeout(35000),credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',body});
+      if(!resp.ok || !(await resp.text()).toLowerCase().includes('sent successfully'))throw Error();
       localStorage.setItem('paired',id);
       history.replaceState(null,'','./');
       show('Macに送信しました','「YTG 通知を設定しました」が届いたら登録完了です。届かない場合はMacのYTGで登録状態を確認してください。');
