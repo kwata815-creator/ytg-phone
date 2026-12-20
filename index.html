@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10141d"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://ntfy.sh; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>YTG 通知</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./pair.js"></script>
+</head><body>
+<main>
+<header><img src="./icon.png" alt="" width="44" height="44"><strong>YTG</strong><span>完了通知</span></header>
+<section>
+<div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1 id="title">このスマホで<br>完了を受け取る</h1>
+<p id="info" aria-live="polite">Macで動画の処理が終わると、動画名と完了した処理が届きます。</p>
+<button id="allow" hidden>通知を許可して登録</button>
+</section>
+<details><summary>通知の仕組みと解除方法</summary>
+<p>登録時のみ、暗号化した通知先を ntfy.sh を経由してMacに渡します。登録ページに動画や動画名を保存しません。登録後はMacからブラウザの通知サービスへ暗号化して送ります。</p>
+<p>通知に動画名が表示されます。停止や登録解除はMac版YTGの設定から行えます。通知許可やブラウザのデータを消した場合、機種変更した場合は再登録してください。</p>
+</details>
+</main></body></html>
